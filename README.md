@@ -156,15 +156,21 @@ Use your library on your phone or tablet, over your **own home Wi-Fi**:
 1. On the PC: *Settings &rarr; Phone & devices* &rarr; switch on **Allow phones and other devices** and read the warning.
 2. Windows asks for permission once (to let devices on your **private** network connect) - press **Yes**.
 3. Scan the **QR code** with your phone, or type the address it shows.
-4. Your phone shows a certificate warning the first time - tap **Advanced &rarr; Continue**, or install BooruBrowser's certificate once (steps in the same settings page) to get rid of it.
+4. Your phone shows a certificate warning the first time - tap **Advanced &rarr; Continue**, or install BooruBrowser's certificate once to get rid of it (the steps are in the same settings page; it's done in the phone's own **Settings app**).
 5. Sign in with your password.
 
-- The connection is **encrypted (HTTPS)** and every device needs the password.
+- The connection is **encrypted (HTTPS)** by default and every device needs the password.
 - It only works inside your home network - BooruBrowser is never reachable from the internet.
 - Deleting files, choosing folders, phone access and addons can only be changed **on the PC**.
 
 > [!IMPORTANT]
 > Only use phone access on your own private home network, never on public or shared Wi-Fi. Anyone you give your password to can see your library.
+
+<details>
+<summary><b>Too much trouble with the certificate warning?</b></summary>
+
+Untick **Encrypt the connection (HTTPS)** in *Settings &rarr; Phone & devices* on the PC and scan the new QR code. Phones then connect with plain `http://` - no warnings and nothing to install. **But** your password and pictures then travel **unencrypted** over your Wi-Fi, so anyone else on the same network could see them. Only do this on your own private home network that you trust.
+</details>
 
 <details>
 <summary><b>Using a VPN?</b></summary>
@@ -248,7 +254,8 @@ The **?** button in BooruBrowser has a full troubleshooting guide. The most comm
 | **New downloads don't show up** | Press **New downloads found &middot; Refresh** at the bottom of the sidebar, or **Rescan library** in *Settings &rarr; Library*. |
 | **Browse... doesn't seem to open anything** | The folder window may be behind BooruBrowser - look for it on the taskbar. Or paste the folder path into the box next to Browse and press **Add**. |
 | **The phone can't connect** | Same Wi-Fi (not a guest network), VPN off or *Allow LAN* on, the Windows network set to **Private**. Routers with *AP / client isolation* block it too. |
-| **It worked, but now the phone can't connect** | The PC got a new address from the router - scan the QR code again. |
+| **It worked, but now the phone can't connect** | The PC got a new address from the router, or you switched encryption on/off (`https://` &harr; `http://`) - scan the QR code again. |
+| **The phone says "Your connection is not private"** | Expected the first time: tap **Advanced &rarr; Continue**, install the certificate (in the phone's own Settings app), or untick **Encrypt the connection** on the PC - see [Phone and other devices](#phone-and-other-devices). |
 | **A video doesn't play** | Browsers play MP4, WebM and most MOV files. MKV / AVI / WMV usually don't - use *Show file in Explorer*. H.265 needs the *HEVC Video Extensions* from the Microsoft Store. |
 | **Some video thumbnails stay empty** | Put `ffmpeg.exe` (from [ffmpeg.org](https://ffmpeg.org)) in the BooruBrowser folder and restart. |
 | **"Update check failed"** | Check that the PC is online and click the button to try again, or update by hand from [Releases](https://github.com/badraccoon404/BooruBrowser/releases). |
@@ -263,7 +270,7 @@ Still stuck? [Open an issue](https://github.com/badraccoon404/BooruBrowser/issue
 - **No tracking, no ads, no accounts with me.** BooruBrowser only connects to GitHub to check for updates. Your library never leaves your PC.
 - **Everything stays on your PC** - your files, favorites, folders, settings and logs.
 - **Password protected** - also on the PC itself. The password is stored scrambled (PBKDF2), never as plain text, and too many wrong tries lock that device out for a while.
-- **Phone access is off by default** - when you switch it on, it only works on your private home network, encrypted, and with your password.
+- **Phone access is off by default** - when you switch it on, it only works on your private home network, with your password, and encrypted unless you choose otherwise.
 - **Your files are safe** - BooruBrowser never changes BooruFetcher's files, and deleting only ever moves files to the Recycle Bin, from the PC itself.
 - **Open and readable** - all of BooruBrowser is plain code you can read in Notepad.
 
